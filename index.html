@@ -82,7 +82,7 @@
 
     <!-- Search/Filter Section -->
 <section class="search-section">
-    <h2>My Favorites</h2>
+    <h2>My Favorites <span id="favorites-count" class="favorites-count">(0 places)</span></h2>
     <div class="search-controls">
         <input
             type="text"
@@ -98,6 +98,12 @@
             <option value="study-spots">Study Spot</option>
             <option value="fitness">Fitness</option>
             <option value="other">Other</option>
+        </select>
+        <select id="sort-select" aria-label="Sort favorites">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="name">Name A-Z</option>
+            <option value="rating">Highest Rated</option>
         </select>
         <button type="button" id="clear-all-btn" class="btn btn-secondary">Clear All</button>
     </div>

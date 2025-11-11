@@ -13,6 +13,8 @@ const form = document.getElementById('add-favorite-form');
 const favoritesList = document.getElementById('favorites-list');
 const searchInput = document.getElementById('search-input');
 const categoryFilter = document.getElementById('category-filter');
+const sortSelect = document.getElementById('sort-select');
+const favoritesCount = document.getElementById('favorites-count');
 
 console.log('Form:', form);
 console.log('Favorites list:', favoritesList);
@@ -68,6 +70,32 @@ function displayFavorites() {
     searchFavorites();
 }
 
+// Function to update favorites count
+function updateFavoritesCount() {
+    const count = favorites.length;
+    favoritesCount.textContent = `(${count} ${count === 1 ? 'place' : 'places'})`;
+}
+
+// Function to sort favorites
+function sortFavorites(favoritesToSort) {
+    const sortType = sortSelect.value;
+    
+    return [...favoritesToSort].sort((a, b) => {
+        switch (sortType) {
+            case 'newest':
+                return new Date(b.date) - new Date(a.date);
+            case 'oldest':
+                return new Date(a.date) - new Date(b.date);
+            case 'name':
+                return a.name.localeCompare(b.name);
+            case 'rating':
+                return b.rating - a.rating;
+            default:
+                return 0;
+        }
+    });
+}
+
 // Function to search and filter favorites
 function searchFavorites() {
     // Get the search input value
@@ -80,7 +108,7 @@ function searchFavorites() {
     favoritesList.innerHTML = '';
 
     // Filter favorites based on search text and category
-    const filteredFavorites = favorites.filter(function(favorite) {
+    let filteredFavorites = favorites.filter(function(favorite) {
         // Check if name or notes match search text
         const matchesSearch = searchText === '' ||
                              favorite.name.toLowerCase().includes(searchText) ||
@@ -93,6 +121,9 @@ function searchFavorites() {
         // Return true only if both conditions match
         return matchesSearch && matchesCategory;
     });
+
+    // Sort the filtered favorites
+    filteredFavorites = sortFavorites(filteredFavorites);
 
     console.log('Found', filteredFavorites.length, 'matching favorites');
 
@@ -230,11 +261,30 @@ function addFavorite(event) {
 
     console.log('Favorite added successfully!');
 }
+function sortByName() {
+    favorites.sort((a, b) => a.name.localeCompare(b.name));
+    displayFavorites();
+}
+
+function sortByRating() {
+    favorites.sort((a, b) => b.rating - a.rating);
+    displayFavorites();
+}
+
 
 // Connect event listeners
 form.addEventListener('submit', addFavorite);
 searchInput.addEventListener('input', searchFavorites);
 categoryFilter.addEventListener('change', searchFavorites);
+sortSelect.addEventListener('change', searchFavorites);
+
+// Update favorites count when page loads
+document.addEventListener('DOMContentLoaded', () => {
+    loadFavorites();
+    updateFavoritesCount();
+    displayFavorites();
+});
+
 // Connect clear all button
 const clearAllBtn = document.getElementById('clear-all-btn');
 if (clearAllBtn) {

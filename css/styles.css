@@ -22,10 +22,10 @@
 
 /* Base body styles */
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    line-height: 1.6;
     color: #333;
-    background-color: #f5f5f5;
+    background-color: #fcfcfc;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 /* ==========================================
@@ -47,21 +47,27 @@ body {
 
 /* TODO LAB11: Add header, h1, and .subtitle styles */
 header {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    padding: 2rem 0;
+    background: linear-gradient(135deg, #6a3093 0%, #a044ff 100%);
+    color: rgb(251, 248, 248);
+    padding: 3rem 0;
     text-align: center;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 20px rgba(106, 48, 147, 0.2);
+    position: relative;
+    overflow: hidden;
 }
 
 header h1 {
     font-size: 2.5rem;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+    letter-spacing: -0.5px;
 }
 
 .subtitle {
     font-size: 1.1rem;
-    opacity: 0.9;
+    opacity: 0.95;
+    font-weight: 400;
+    letter-spacing: 0.2px;
 }
 
 /* ==========================================
@@ -76,17 +82,20 @@ main {
 }
 
 section {
-    background: white;
-    padding: 2rem;
-    margin-bottom: 2rem;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    background: rgb(255, 255, 255);
+    padding: 2.5rem;
+    margin-bottom: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+    border: 1px solid rgba(0,0,0,0.05);
 }
 
 h2 {
-    color: #667eea;
-    margin-bottom: 1.5rem;
+    color: #6a3093;
+    margin-bottom: 1.75rem;
     font-size: 1.8rem;
+    font-weight: 500;
+    letter-spacing: -0.3px;
 }
 
 /* ==========================================
@@ -105,27 +114,37 @@ label {
     display: block;
     margin-bottom: 0.5rem;
     font-weight: 600;
-    color: #555;
+    color: #665d5d;
 }
 
 input[type="text"],
 select,
 textarea {
     width: 100%;
-    padding: 0.75rem;
-    border: 2px solid #ddd;
-    border-radius: 5px;
+    padding: 0.875rem 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
     font-size: 1rem;
     font-family: inherit;
-    transition: border-color 0.3s ease;
+    transition: all 0.25s ease-in-out;
+    background-color: #fff;
+    color: #2d3748;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+input[type="text"]:hover,
+select:hover,
+textarea:hover {
+    border-color: #a044ff;
 }
 
 input[type="text"]:focus,
 select:focus,
 textarea:focus {
     outline: none;
-    border-color: #667eea;
-    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    border-color: #6a3093;
+    box-shadow: 0 0 0 3px rgba(106, 48, 147, 0.1);
+    transform: translateY(-1px);
 }
 
 textarea {
@@ -141,33 +160,39 @@ textarea {
 
 /* TODO LAB11: Add .btn and .btn-primary styles */
 .btn {
-    padding: 0.75rem 1.5rem;
+    padding: 0.875rem 1.75rem;
     border: none;
-    border-radius: 5px;
+    border-radius: 8px;
     font-size: 1rem;
-    font-weight: 600;
+    font-weight: 500;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.25s ease-in-out;
     display: inline-block;
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
 .btn-primary {
-    background-color: #667eea;
+    background-color: #6a3093;
     color: white;
+    background-image: linear-gradient(135deg, #6a3093 0%, #a044ff 100%);
 }
+
 .btn-danger {
     background-color: #dc3545;
     color: white;
+    background-image: linear-gradient(135deg, #dc3545 0%, #ff4757 100%);
 }
 
 .btn-danger:hover {
     background-color: #c82333;
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.4);
+    box-shadow: 0 6px 15px rgba(220, 53, 69, 0.3);
 }
 
 .btn-danger:active {
     transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(220, 53, 69, 0.2);
 }
 
 .btn-primary:hover {
@@ -193,7 +218,10 @@ textarea {
 .btn-secondary:active {
     transform: translateY(0);
 }
-
+button:focus {
+    outline: 3px solid #667eea;
+    outline-offset: 2px;
+}
 /* ==========================================
    SEARCH CONTROLS
    LAB11: Add search input and filter layout
@@ -246,16 +274,24 @@ textarea {
 /* TODO LAB11: Add .favorite-card and related styles */
 .favorite-card {
     background: white;
-    border: 2px solid #e0e0e0;
-    border-radius: 10px;
-    padding: 1.5rem;
-    transition: all 0.3s ease;
+    border: 1px solid rgba(0,0,0,0.05);
+    border-radius: 12px;
+    padding: 1.75rem;
+    margin-bottom: 1rem;
+    transition: all 0.25s ease-in-out;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+}
+
+.card-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 1.25rem;
 }
 
 .favorite-card:hover {
-    border-color: #667eea;
-    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
-    transform: translateY(-5px);
+    border-color: #6a3093;
+    box-shadow: 0 10px 20px rgba(106, 48, 147, 0.1);
+    transform: translateY(-3px);
 }
 
 .favorite-card h3 {
@@ -266,18 +302,22 @@ textarea {
 
 .favorite-category {
     display: inline-block;
-    padding: 0.25rem 0.75rem;
-    background-color: #667eea;
+    padding: 0.4rem 1rem;
+    background-image: linear-gradient(135deg, #6a3093 0%, #a044ff 100%);
     color: white;
     border-radius: 20px;
     font-size: 0.85rem;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    box-shadow: 0 2px 6px rgba(106, 48, 147, 0.2);
 }
 
 .favorite-rating {
     color: #f39c12;
     font-size: 1.1rem;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
+    font-weight: 500;
 }
 
 .favorite-notes {
@@ -303,6 +343,30 @@ textarea {
     margin-bottom: 1rem;
     font-style: italic;
 }
+.favorite-card {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.favorite-card.removing {
+    opacity: 0;
+    transform: scale(0.8);
+}
+
+.favorite-card.adding {
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 
 /* ==========================================
    FOOTER
